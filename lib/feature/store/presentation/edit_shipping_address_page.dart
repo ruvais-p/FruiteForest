@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruiteforest/common/theme/colors/colors.dart';
+import 'package:fruiteforest/common/widget/textfield_widget.dart';
 import '../bloc/store_bloc.dart';
 import '../model/shipping_address_model.dart';
 
@@ -14,11 +15,13 @@ class EditShippingAddressPage extends StatefulWidget {
 
 class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
   final _formKey = GlobalKey<FormState>();
+
   final _addressController = TextEditingController();
   final _stateController = TextEditingController();
   final _districtController = TextEditingController();
   final _postOfficeController = TextEditingController();
   final _postPinController = TextEditingController();
+
   bool _isSubmitting = false;
   bool _isLoading = true;
   ShippingAddress? _currentAddress;
@@ -81,7 +84,6 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
             const SnackBar(
               content: Text('Address updated successfully! ✓'),
               backgroundColor: Colors.green,
-              duration: Duration(seconds: 2),
             ),
           );
         } else if (state is StorePurchaseFailed) {
@@ -96,9 +98,11 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
         appBar: AppBar(
           title: Text(
             'Edit Shipping Address',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.displayMedium,
+          ),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.pop(context),
           ),
           centerTitle: false,
           elevation: 0,
@@ -115,34 +119,16 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
 
   Widget _buildNoAddressView() {
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.location_off, size: 64, color: Colors.grey.shade400),
-          const SizedBox(height: 16),
-          Text(
-            'No shipping address found',
-            style: TextStyle(fontSize: 18, color: Colors.grey.shade600),
+      child: ElevatedButton(
+        onPressed: () => Navigator.pop(context),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.yellow,
+          foregroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(25),
           ),
-          const SizedBox(height: 8),
-          Text(
-            'Add an address when making your first purchase',
-            style: TextStyle(fontSize: 14, color: Colors.grey.shade500),
-          ),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.yellow,
-              foregroundColor: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(25),
-              ),
-            ),
-            child: const Text('Go Back'),
-          ),
-        ],
+        ),
+        child: const Text('Go Back'),
       ),
     );
   }
@@ -153,73 +139,59 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
       child: Form(
         key: _formKey,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 8),
 
-            // Address field (multiline)
-            _buildTextField(
+            AppTextField(
               controller: _addressController,
-              hint: 'Address',
+              hintText: 'Address',
               maxLines: 4,
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Please enter your address';
-                }
-                return null;
-              },
+              enabled: !_isSubmitting,
+              validator: (v) => v == null || v.trim().isEmpty
+                  ? 'Please enter your address'
+                  : null,
             ),
             const SizedBox(height: 16),
 
-            // Post Office
-            _buildTextField(
+            AppTextField(
               controller: _postOfficeController,
-              hint: 'Post Office',
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Please enter post office';
-                }
-                return null;
-              },
+              hintText: 'Post Office',
+              enabled: !_isSubmitting,
+              validator: (v) => v == null || v.trim().isEmpty
+                  ? 'Please enter post office'
+                  : null,
             ),
             const SizedBox(height: 16),
 
-            // District
-            _buildTextField(
+            AppTextField(
               controller: _districtController,
-              hint: 'District',
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Please enter district';
-                }
-                return null;
-              },
+              hintText: 'District',
+              enabled: !_isSubmitting,
+              validator: (v) => v == null || v.trim().isEmpty
+                  ? 'Please enter district'
+                  : null,
             ),
             const SizedBox(height: 16),
 
-            // State
-            _buildTextField(
+            AppTextField(
               controller: _stateController,
-              hint: 'State',
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return 'Please enter state';
-                }
-                return null;
-              },
+              hintText: 'State',
+              enabled: !_isSubmitting,
+              validator: (v) =>
+                  v == null || v.trim().isEmpty ? 'Please enter state' : null,
             ),
             const SizedBox(height: 16),
 
-            // PIN Code
-            _buildTextField(
+            AppTextField(
               controller: _postPinController,
-              hint: 'PIN Code',
+              hintText: 'PIN Code',
               keyboardType: TextInputType.number,
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
+              enabled: !_isSubmitting,
+              validator: (v) {
+                if (v == null || v.trim().isEmpty) {
                   return 'Please enter PIN code';
                 }
-                if (!RegExp(r'^[0-9]{6}$').hasMatch(value.trim())) {
+                if (!RegExp(r'^[0-9]{6}$').hasMatch(v.trim())) {
                   return 'PIN code must be 6 digits';
                 }
                 return null;
@@ -227,9 +199,9 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
             ),
             const SizedBox(height: 32),
 
-            // DONE button
             SizedBox(
-              height: 50,
+              height: 64,
+              width: double.infinity,
               child: ElevatedButton(
                 onPressed: _isSubmitting ? null : _submitAddress,
                 style: ElevatedButton.styleFrom(
@@ -238,7 +210,6 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(25),
                   ),
-                  elevation: 0,
                 ),
                 child: _isSubmitting
                     ? const SizedBox(
@@ -251,56 +222,12 @@ class _EditShippingAddressPageState extends State<EditShippingAddressPage> {
                       )
                     : const Text(
                         'DONE',
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyle(fontWeight: FontWeight.bold),
                       ),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String hint,
-    int maxLines = 1,
-    TextInputType? keyboardType,
-    String? Function(String?)? validator,
-  }) {
-    return TextFormField(
-      controller: controller,
-      maxLines: maxLines,
-      keyboardType: keyboardType,
-      enabled: !_isSubmitting,
-      validator: validator,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 16),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black, width: 1),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black, width: 1),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.red, width: 1),
-        ),
-        filled: false,
       ),
     );
   }

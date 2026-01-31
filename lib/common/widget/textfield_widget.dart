@@ -8,12 +8,16 @@ class AppTextField extends StatelessWidget {
     this.controller,
     this.keyboardType,
     this.maxLines = 1,
+    this.validator,
+    this.enabled = true,
   });
 
   final String hintText;
   final TextEditingController? controller;
   final TextInputType? keyboardType;
   final int maxLines;
+  final String? Function(String?)? validator;
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +28,7 @@ class AppTextField extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        // 🔹 Shadow
+        /// Shadow
         Positioned(
           top: -3,
           left: 3,
@@ -38,22 +42,24 @@ class AppTextField extends StatelessWidget {
           ),
         ),
 
-        // 🔹 Front container
+        /// Front container
         Container(
           width: width,
-          height: totalHeight, 
+          height: totalHeight,
           padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 15),
           decoration: BoxDecoration(
             color: AppColors.backgroundColor,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppColors.black, width: 2),
           ),
-          child: TextField(
+          child: TextFormField(
             controller: controller,
+            enabled: enabled,
             keyboardType: keyboardType ?? TextInputType.multiline,
             minLines: maxLines,
             maxLines: maxLines,
             textAlignVertical: TextAlignVertical.top,
+            validator: validator,
             style: Theme.of(
               context,
             ).textTheme.labelLarge?.copyWith(color: AppColors.black),
@@ -64,6 +70,7 @@ class AppTextField extends StatelessWidget {
               hintStyle: Theme.of(
                 context,
               ).textTheme.labelLarge?.copyWith(color: AppColors.gray),
+              errorStyle: const TextStyle(height: 0.8),
             ),
           ),
         ),

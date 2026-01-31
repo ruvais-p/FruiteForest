@@ -31,12 +31,7 @@ class _StoreView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Store',
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
-        ),
+        title: Text('Store', style: Theme.of(context).textTheme.displayMedium),
         centerTitle: false,
         elevation: 0,
         backgroundColor: Colors.transparent,
@@ -108,14 +103,16 @@ class _StoreView extends StatelessWidget {
           final address = _extractAddress(state);
 
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              SizedBox(height: 20),
               // Store items list
               Expanded(
                 child: ListView.separated(
                   padding: const EdgeInsets.all(16),
                   itemCount: items.length,
                   separatorBuilder: (context, index) =>
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 20),
                   itemBuilder: (context, index) {
                     final item = items[index];
                     return StoreItemCard(item: item);
@@ -154,18 +151,8 @@ class _StoreView extends StatelessWidget {
   }
 
   Widget _buildAddressSection(BuildContext context, ShippingAddress address) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
+    return Padding(
+      padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -175,12 +162,13 @@ class _StoreView extends StatelessWidget {
             children: [
               Text(
                 'Delivering to',
-                style: Theme.of(
-                  context,
-                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                  color: AppColors.black,
+                  fontWeight: FontWeight.w400,
+                ),
               ),
               IconButton(
-                icon: const Icon(Icons.edit, size: 20),
+                icon: const Icon(Icons.edit, size: 35, color: AppColors.black),
                 onPressed: () {
                   Navigator.push(
                     context,
@@ -200,22 +188,24 @@ class _StoreView extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Address details
-          _buildAddressLine('Address', address.address),
-          _buildAddressLine('Post Office', address.postOffice),
-          _buildAddressLine('District', address.district),
-          _buildAddressLine('State', address.state),
-          _buildAddressLine('PIN Code', address.postPin),
+          _buildAddressLine(context, 'Address', address.address),
+          _buildAddressLine(context, 'Post Office', address.postOffice),
+          _buildAddressLine(context, 'District', address.district),
+          _buildAddressLine(context, 'State', address.state),
+          _buildAddressLine(context, 'PIN Code', address.postPin),
         ],
       ),
     );
   }
 
-  Widget _buildAddressLine(String label, String value) {
+  Widget _buildAddressLine(BuildContext context, String label, String value) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
         '$label: $value',
-        style: const TextStyle(fontSize: 14, color: Colors.black87),
+        style: Theme.of(
+          context,
+        ).textTheme.labelMedium!.copyWith(color: AppColors.black),
       ),
     );
   }
