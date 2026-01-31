@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruiteforest/common/theme/colors/colors.dart';
+import 'package:fruiteforest/common/widget/textfield_widget.dart';
 import '../bloc/store_bloc.dart';
 
 class AddShippingAddressPage extends StatefulWidget {
@@ -14,11 +15,13 @@ class AddShippingAddressPage extends StatefulWidget {
 
 class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
   final _formKey = GlobalKey<FormState>();
+
   final _addressController = TextEditingController();
   final _stateController = TextEditingController();
   final _districtController = TextEditingController();
   final _postOfficeController = TextEditingController();
   final _postPinController = TextEditingController();
+
   bool _isSubmitting = false;
 
   @override
@@ -65,15 +68,18 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
         backgroundColor: Colors.white,
         appBar: AppBar(
           title: Text(
-            'Add Shipping Address',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+            "Add Shipping Address",
+            style: Theme.of(context).textTheme.displayMedium,
+          ),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => Navigator.pop(context),
           ),
           centerTitle: false,
           elevation: 0,
           backgroundColor: Colors.transparent,
         ),
+
         body: SingleChildScrollView(
           padding: const EdgeInsets.all(16.0),
           child: Form(
@@ -83,11 +89,12 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
               children: [
                 const SizedBox(height: 8),
 
-                // Address field (multiline)
-                _buildTextField(
+                /// Address (multiline)
+                AppTextField(
                   controller: _addressController,
-                  hint: 'Address',
+                  hintText: 'Address',
                   maxLines: 4,
+                  enabled: !_isSubmitting,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return 'Please enter your address';
@@ -97,10 +104,11 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
                 ),
                 const SizedBox(height: 16),
 
-                // Post Office
-                _buildTextField(
+                /// Post Office
+                AppTextField(
                   controller: _postOfficeController,
-                  hint: 'Post Office',
+                  hintText: 'Post Office',
+                  enabled: !_isSubmitting,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return 'Please enter post office';
@@ -110,10 +118,11 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
                 ),
                 const SizedBox(height: 16),
 
-                // District
-                _buildTextField(
+                /// District
+                AppTextField(
                   controller: _districtController,
-                  hint: 'District',
+                  hintText: 'District',
+                  enabled: !_isSubmitting,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return 'Please enter district';
@@ -123,10 +132,11 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
                 ),
                 const SizedBox(height: 16),
 
-                // State
-                _buildTextField(
+                /// State
+                AppTextField(
                   controller: _stateController,
-                  hint: 'State',
+                  hintText: 'State',
+                  enabled: !_isSubmitting,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return 'Please enter state';
@@ -136,11 +146,12 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
                 ),
                 const SizedBox(height: 16),
 
-                // PIN Code
-                _buildTextField(
+                /// PIN Code
+                AppTextField(
                   controller: _postPinController,
-                  hint: 'PIN Code',
+                  hintText: 'PIN Code',
                   keyboardType: TextInputType.number,
+                  enabled: !_isSubmitting,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
                       return 'Please enter PIN code';
@@ -153,9 +164,9 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
                 ),
                 const SizedBox(height: 32),
 
-                // DONE button
+                /// DONE button
                 SizedBox(
-                  height: 50,
+                  height: 64,
                   child: ElevatedButton(
                     onPressed: _isSubmitting ? null : _submitAddress,
                     style: ElevatedButton.styleFrom(
@@ -188,47 +199,6 @@ class _AddShippingAddressPageState extends State<AddShippingAddressPage> {
             ),
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildTextField({
-    required TextEditingController controller,
-    required String hint,
-    int maxLines = 1,
-    TextInputType? keyboardType,
-    String? Function(String?)? validator,
-  }) {
-    return TextFormField(
-      controller: controller,
-      maxLines: maxLines,
-      keyboardType: keyboardType,
-      enabled: !_isSubmitting,
-      validator: validator,
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 16),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 14,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black, width: 1),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black, width: 1),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.black, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Colors.red, width: 1),
-        ),
-        filled: false,
       ),
     );
   }

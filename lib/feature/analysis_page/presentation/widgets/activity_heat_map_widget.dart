@@ -88,14 +88,15 @@ class _ActivityHeatMapState extends State<ActivityHeatMap> {
             ),
           ],
         ),
-        const SizedBox(height: 8),
-        // Two calendars side by side
-        Row(
-          children: [
-            Expanded(child: _buildMonthCalendar(leftMonth)),
-            const SizedBox(width: 8),
-            Expanded(child: _buildMonthCalendar(rightMonth)),
-          ],
+        SizedBox(
+          height: 170,
+          child: Row(
+            children: [
+              Expanded(child: _buildMonthCalendar(leftMonth)),
+              const SizedBox(width: 8),
+              Expanded(child: _buildMonthCalendar(rightMonth)),
+            ],
+          ),
         ),
       ],
     );

@@ -13,9 +13,7 @@ class AnalysisPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           "Analysis",
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.displayMedium,
         ),
         centerTitle: false,
         elevation: 0,
@@ -38,9 +36,7 @@ class AnalysisPage extends StatelessWidget {
                 Text(
                   "Activity Heatmap",
                   textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.displayLarge,
                 ),
                 const SizedBox(height: 16),
                 ActivityHeatMap(data: state.dailyMinutes),
@@ -51,9 +47,7 @@ class AnalysisPage extends StatelessWidget {
                 Text(
                   "Category Distribution",
                   textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.displayLarge,
                 ),
                 const SizedBox(height: 16),
                 SizedBox(
