@@ -9,21 +9,24 @@ class WelcomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Container(
-            margin: EdgeInsets.only(top: 200),
-            child: SvgPicture.asset('assets/images/welcome_image.svg'),
-          ),
-          BottomButtonAuthWidget(
-            onTap: () => Navigator.push(
-              context,
-              MaterialPageRoute(builder: (context) => LoginPage()),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Container(
+              margin: EdgeInsets.only(top: 200),
+              child: SvgPicture.asset('assets/images/welcome_image.svg'),
             ),
-            buttonText: 'NEXT',
-          ),
-        ],
+            BottomButtonAuthWidget(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => LoginPage()),
+              ),
+              buttonText: 'NEXT',
+            ),
+          ],
+        ),
       ),
     );
   }

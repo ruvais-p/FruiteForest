@@ -3,8 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fruiteforest/common/theme/colors/colors.dart';
 import 'package:fruiteforest/feature/analysis_page/presentation/analysis_page.dart';
+import 'package:fruiteforest/feature/history_page/presentation/history_page.dart';
 import 'package:fruiteforest/feature/homepage/bloc/home_bloc.dart';
 import 'package:fruiteforest/feature/homepage/presentation/widget/drawer_tile_widget.dart';
+import 'package:fruiteforest/feature/settings/presentation/settings_page.dart';
 import 'package:fruiteforest/feature/store/presentation/store_page.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -84,28 +86,28 @@ class AppDrawer extends StatelessWidget {
               _navigate(context, const AnalysisPage());
             },
             title: "Analysis",
-            icon: 'assets/images/point_icon.svg',
+            icon: 'assets/images/analysis_icon.svg',
           ),
           DrawerTile(
             onTap: () {
               _navigate(context, const StorePage());
             },
             title: "Store",
-            icon: 'assets/images/point_icon.svg',
+            icon: 'assets/images/cart_icon.svg',
           ),
           DrawerTile(
             onTap: () {
-              _navigate(context, const AnalysisPage());
+              _navigate(context, const HistoryPage());
             },
             title: "History",
-            icon: 'assets/images/point_icon.svg',
+            icon: 'assets/images/history_icon.svg',
           ),
           DrawerTile(
             onTap: () {
-              _navigate(context, const AnalysisPage());
+              _navigate(context, const SettingsPage());
             },
             title: "Settings",
-            icon: 'assets/images/point_icon.svg',
+            icon: 'assets/images/settings_icon.svg',
           ),
         ],
       ),

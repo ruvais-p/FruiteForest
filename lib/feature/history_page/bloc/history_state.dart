@@ -9,9 +9,9 @@ class HistoryLoading extends HistoryState {}
 
 class HistoryLoaded extends HistoryState {
   final List<HistoryItem> items;
-  final int totalSpent;
+  final int totalTimeSpent;
 
-  HistoryLoaded({required this.items, required this.totalSpent});
+  HistoryLoaded({required this.items, required this.totalTimeSpent});
 }
 
 class HistoryError extends HistoryState {
