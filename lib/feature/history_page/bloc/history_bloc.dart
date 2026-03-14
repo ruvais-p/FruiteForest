@@ -1,5 +1,5 @@
 import 'package:bloc/bloc.dart';
-import 'package:fruiteforest/feature/history-page/model/history_item_model.dart';
+import 'package:fruiteforest/feature/history_page/model/history_item_model.dart';
 import 'package:meta/meta.dart';
 import '../repository/history_repository.dart';
 
@@ -19,9 +19,9 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
   ) async {
     emit(HistoryLoading());
     try {
-      final items = await repository.fetchOrderHistory();
-      final totalSpent = await repository.getTotalPointsSpent();
-      emit(HistoryLoaded(items: items, totalSpent: totalSpent));
+      final items = await repository.fetchActivityHistory();
+      final totalTimeSpent = await repository.getTotalTimeSpent();
+      emit(HistoryLoaded(items: items, totalTimeSpent: totalTimeSpent));
     } catch (e) {
       emit(HistoryError('Failed to load history: ${e.toString()}'));
     }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruiteforest/common/theme/colors/colors.dart';
-import 'package:fruiteforest/feature/history-page/bloc/history_bloc.dart';
-import 'package:fruiteforest/feature/history-page/repository/history_repository.dart';
-import 'package:fruiteforest/feature/history-page/presentation/widgets/history_item_card_widget.dart';
+import 'package:fruiteforest/feature/history_page/bloc/history_bloc.dart';
+import 'package:fruiteforest/feature/history_page/repository/history_repository.dart';
+import 'package:fruiteforest/feature/history_page/presentation/widgets/history_item_card_widget.dart';
 
 class HistoryPage extends StatelessWidget {
   const HistoryPage({super.key});
@@ -25,22 +25,13 @@ class _HistoryView extends StatelessWidget {
     return Scaffold(
       // Uses scaffoldBackgroundColor from AppTheme automatically
       appBar: AppBar(
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back,
-            color: Theme.of(context).textTheme.headlineSmall?.color,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
         title: Text(
-          'Purchase History',
-          style: Theme.of(
-            context,
-          ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+          'History',
+          style: Theme.of(context).textTheme.displayMedium,
         ),
         centerTitle: false,
         elevation: 0,
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        backgroundColor: Colors.transparent,
       ),
       body: BlocBuilder<HistoryBloc, HistoryState>(
         builder: (context, state) {
@@ -80,10 +71,13 @@ class _HistoryView extends StatelessWidget {
           if (state is HistoryLoaded) {
             return Column(
               children: [
-                // Total spent card
+                // Total time spent card
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: _buildTotalSpentCard(context, state.totalSpent),
+                  child: _buildTotalTimeSpentCard(
+                    context,
+                    state.totalTimeSpent,
+                  ),
                 ),
 
                 // History list
@@ -91,7 +85,7 @@ class _HistoryView extends StatelessWidget {
                   child: state.items.isEmpty
                       ? Center(
                           child: Text(
-                            'No purchase history yet',
+                            'No activity history yet',
                             style: Theme.of(context).textTheme.labelMedium,
                           ),
                         )
@@ -116,7 +110,21 @@ class _HistoryView extends StatelessWidget {
     );
   }
 
-  Widget _buildTotalSpentCard(BuildContext context, int totalSpent) {
+  Widget _buildTotalTimeSpentCard(BuildContext context, int totalMinutes) {
+    // Convert minutes to hours and minutes for display
+    final hours = totalMinutes ~/ 60;
+    final minutes = totalMinutes % 60;
+
+    String timeText;
+    if (hours > 0 && minutes > 0) {
+      timeText =
+          '$hours hour${hours != 1 ? 's' : ''} $minutes minute${minutes != 1 ? 's' : ''}';
+    } else if (hours > 0) {
+      timeText = '$hours hour${hours != 1 ? 's' : ''}';
+    } else {
+      timeText = '$minutes minute${minutes != 1 ? 's' : ''}';
+    }
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -129,18 +137,18 @@ class _HistoryView extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            'Total spent :  ',
+            'Total time spent :  ',
             style: Theme.of(
               context,
-            ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w500),
+            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w500),
           ),
-          Icon(Icons.toll, color: AppColors.yellow, size: 20),
+          Icon(Icons.access_time, color: AppColors.yellow, size: 20),
           const SizedBox(width: 6),
           Text(
-            '$totalSpent Points',
+            timeText,
             style: Theme.of(
               context,
-            ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
+            ).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.bold),
           ),
         ],
       ),
