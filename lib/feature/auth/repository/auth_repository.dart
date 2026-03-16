@@ -4,22 +4,26 @@ class AuthRepository {
   final SupabaseClient _client;
   AuthRepository(this._client);
 
-  String _formatPhone(String phone) {
-    return '+91${phone.trim()}';
+  /// Sign up with email + password
+  Future<void> signUp({
+    required String email,
+    required String password,
+  }) async {
+    await _client.auth.signUp(email: email, password: password);
   }
 
-  Future<void> sendOtp(String phone) async {
-    await _client.auth.signInWithOtp(phone: _formatPhone(phone));
+  /// Sign in with email + password
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    await _client.auth.signInWithPassword(email: email, password: password);
   }
 
-  Future<void> verifyOtp({required String phone, required String otp}) async {
-    await _client.auth.verifyOTP(
-      phone: _formatPhone(phone),
-      token: otp,
-      type: OtpType.sms,
-    );
-  }
-
+  /// Determine user flow:
+  /// 0 = not logged in → show welcome/login
+  /// 1 = logged in but no profile → show profile setup
+  /// 2 = logged in + profile exists → show home
   Future<int> resolveUserFlow() async {
     final session = _client.auth.currentSession;
 
@@ -38,6 +42,7 @@ class AuthRepository {
     return 2;
   }
 
+  /// Create user profile with initial state values
   Future<void> createProfile({
     required String name,
     required int age,
@@ -48,14 +53,19 @@ class AuthRepository {
     final user = _client.auth.currentUser;
     if (user == null) throw Exception("User not logged in");
 
+    final now = DateTime.now().toUtc().toIso8601String();
+
     await _client.from('profiles').insert({
       'uid': user.id,
-      'phone': user.phone,
+      'email': user.email,
       'name': name,
       'age': age,
       'gender': gender,
       'profession': profession,
       'purpose': purpose,
+      'state_level': 1,
+      'last_login_at': now,
+      'last_state_update_at': now,
     });
   }
 

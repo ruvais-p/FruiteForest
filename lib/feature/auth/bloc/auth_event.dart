@@ -3,15 +3,16 @@ part of 'auth_bloc.dart';
 @immutable
 sealed class AuthEvent {}
 
-final class SendOtpEvent extends AuthEvent {
-  final String phone;
-  SendOtpEvent(this.phone);
+final class SignUpEvent extends AuthEvent {
+  final String email;
+  final String password;
+  SignUpEvent({required this.email, required this.password});
 }
 
-final class VerifyOtpEvent extends AuthEvent {
-  final String phone;
-  final String otp;
-  VerifyOtpEvent({required this.phone, required this.otp});
+final class SignInEvent extends AuthEvent {
+  final String email;
+  final String password;
+  SignInEvent({required this.email, required this.password});
 }
 
 final class CheckAuthStatusEvent extends AuthEvent {}

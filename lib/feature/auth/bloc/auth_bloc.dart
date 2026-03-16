@@ -9,31 +9,31 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AuthRepository repository;
 
   AuthBloc(this.repository) : super(AuthInitial()) {
-    on<SendOtpEvent>(_sendOtp);
-    on<VerifyOtpEvent>(_verifyOtp);
+    on<SignUpEvent>(_signUp);
+    on<SignInEvent>(_signIn);
     on<CheckAuthStatusEvent>(_checkAuthStatus);
     on<CreateProfileEvent>(_createProfile);
     on<LogoutEvent>(_logout);
   }
 
-  Future<void> _sendOtp(SendOtpEvent event, Emitter<AuthState> emit) async {
+  Future<void> _signUp(SignUpEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
     try {
-      await repository.sendOtp(event.phone);
-      emit(OtpSentSuccess());
+      await repository.signUp(email: event.email, password: event.password);
+      emit(SignUpSuccess());
     } catch (e) {
       emit(AuthError(e.toString()));
     }
   }
 
-  Future<void> _verifyOtp(VerifyOtpEvent event, Emitter<AuthState> emit) async {
+  Future<void> _signIn(SignInEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
     try {
-      await repository.verifyOtp(phone: event.phone, otp: event.otp);
+      await repository.signIn(email: event.email, password: event.password);
       final flow = await repository.resolveUserFlow();
       emit(AuthSuccess(flow));
     } catch (e) {
-      emit(AuthError("Invalid OTP"));
+      emit(AuthError("Invalid email or password"));
     }
   }
 

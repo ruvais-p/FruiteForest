@@ -36,10 +36,11 @@ class HomeRepository {
     required DateTime endedAt,
     required String category,
   }) async {
-    final uid = _client.auth.currentUser!.id;
+    final user = _client.auth.currentUser;
+    if (user == null) return;
 
     await _client.from('activity_log').insert({
-      'uid': uid,
+      'uid': user.id,
       'started_at': startedAt.toIso8601String(),
       'ended_at': endedAt.toIso8601String(),
       'category': category,
