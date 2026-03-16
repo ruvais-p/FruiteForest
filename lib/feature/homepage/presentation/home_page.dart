@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fruiteforest/feature/homepage/bloc/home_bloc.dart';
+import 'package:fruiteforest/feature/homepage/bloc/state_bloc.dart';
 import 'package:fruiteforest/feature/homepage/model/activity_category_model.dart';
 import 'package:fruiteforest/feature/homepage/presentation/widget/activity_category_selector.dart';
 import 'package:fruiteforest/feature/homepage/presentation/widget/app_drawer_widget.dart';
@@ -22,6 +23,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     context.read<HomeBloc>().add(HomeStarted());
+    context.read<StateBloc>().add(LoadState());
   }
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -91,10 +93,18 @@ class _HomePageState extends State<HomePage> {
                   ),
                 ),
 
-                // 🔹 CENTER CONTENT
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.586,
-                  child: SvgPicture.asset('assets/images/tree.svg'),
+                // 🔹 CENTER CONTENT — Dynamic State Image
+                BlocBuilder<StateBloc, UserStateState>(
+                  builder: (context, stateState) {
+                    String imagePath = 'assets/state_images/state_1.svg';
+                    if (stateState is StateLoaded) {
+                      imagePath = stateState.stateImagePath;
+                    }
+                    return SizedBox(
+                      height: MediaQuery.of(context).size.height * 0.586,
+                      child: SvgPicture.asset(imagePath),
+                    );
+                  },
                 ),
                 BlocBuilder<HomeBloc, HomeState>(
                   builder: (context, state) {

@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:fruiteforest/feature/auth/presentation/createuser/create_user_page.dart';
-import 'package:fruiteforest/feature/auth/presentation/login/login_page.dart';
 import 'package:fruiteforest/feature/auth/presentation/welcome_page/welcome_page.dart';
 import 'package:fruiteforest/feature/auth/repository/auth_repository.dart';
 import 'package:fruiteforest/feature/homepage/presentation/home_page.dart';
