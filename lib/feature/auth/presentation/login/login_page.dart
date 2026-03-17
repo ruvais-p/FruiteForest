@@ -3,9 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruiteforest/common/utils/snackbars/error_snackbar_widget.dart';
 import 'package:fruiteforest/common/widget/textfield_widget.dart';
 import 'package:fruiteforest/feature/auth/bloc/auth_bloc.dart';
-import 'package:fruiteforest/feature/auth/presentation/otp_verification/otp_verification_page.dart';
+import 'package:fruiteforest/feature/auth/presentation/createuser/create_user_page.dart';
+import 'package:fruiteforest/feature/auth/presentation/signup/signup_page.dart';
 import 'package:fruiteforest/feature/auth/presentation/widgets/bottom_button_auth_widget.dart';
-import 'package:fruiteforest/feature/auth/presentation/widgets/terms_and_policy_widget.dart';
+import 'package:fruiteforest/feature/homepage/presentation/home_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -15,22 +16,26 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final phoneController = TextEditingController();
-  bool isPolicyAccepted = false;
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          if (state is OtpSentSuccess) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) =>
-                    OtpVerificationPage(phone: phoneController.text),
-              ),
-            );
+          if (state is AuthSuccess) {
+            if (state.flow == 1) {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => const CreateProfilePage()),
+              );
+            } else if (state.flow == 2) {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (_) => const HomePage()),
+              );
+            }
           } else if (state is AuthError) {
             AppErrorSnackBar.show(context, state.message);
           }
@@ -42,34 +47,62 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               Column(
                 children: [
-                  const SizedBox(height: 180),
+                  const SizedBox(height: 160),
                   Text(
-                    "Get Started",
+                    "Welcome Back",
                     style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "Sign in to your account",
+                    style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ],
               ),
               Column(
                 children: [
                   AppTextField(
-                    hintText: "Enter your phone number",
-                    controller: phoneController,
-                    keyboardType: TextInputType.phone,
+                    hintText: "Enter your email",
+                    controller: emailController,
+                    keyboardType: TextInputType.emailAddress,
                   ),
-                  const SizedBox(height: 25),
-                  TermsAndPolicyWidget(
-                    onChanged: (value) {
-                      isPolicyAccepted = value;
-                    },
+                  const SizedBox(height: 16),
+                  AppTextField(
+                    hintText: "Enter your password",
+                    controller: passwordController,
+                    keyboardType: TextInputType.visiblePassword,
                   ),
                 ],
               ),
               Column(
                 children: [
-                  Text(
-                    "Currently our app only available in INDIA\nSupport us to expand",
-                    style: Theme.of(context).textTheme.labelMedium,
-                    textAlign: TextAlign.center,
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const SignupPage(),
+                        ),
+                      );
+                    },
+                    child: RichText(
+                      text: TextSpan(
+                        text: "Don't have an account? ",
+                        style: Theme.of(context).textTheme.labelMedium,
+                        children: [
+                          TextSpan(
+                            text: "Sign Up",
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  decoration: TextDecoration.underline,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 15),
                   BlocBuilder<AuthBloc, AuthState>(
@@ -77,35 +110,49 @@ class _LoginPageState extends State<LoginPage> {
                       return BottomButtonAuthWidget(
                         isLoading: state is AuthLoading,
                         onTap: () {
-                          final phone = phoneController.text.trim();
+                          final email = emailController.text.trim();
+                          final password = passwordController.text.trim();
 
-                          if (phone.isEmpty) {
+                          if (email.isEmpty) {
                             AppErrorSnackBar.show(
                               context,
-                              "Please enter your phone number",
+                              "Please enter your email",
                             );
                             return;
                           }
 
-                          if (phone.length != 10) {
+                          if (!email.contains('@') || !email.contains('.')) {
                             AppErrorSnackBar.show(
                               context,
-                              "Please enter a valid 10-digit phone number",
+                              "Please enter a valid email address",
                             );
                             return;
                           }
 
-                          if (!isPolicyAccepted) {
+                          if (password.isEmpty) {
                             AppErrorSnackBar.show(
                               context,
-                              "Please accept Terms & Conditions",
+                              "Please enter your password",
                             );
                             return;
                           }
 
-                          context.read<AuthBloc>().add(SendOtpEvent(phone));
+                          if (password.length < 6) {
+                            AppErrorSnackBar.show(
+                              context,
+                              "Password must be at least 6 characters",
+                            );
+                            return;
+                          }
+
+                          context.read<AuthBloc>().add(
+                                SignInEvent(
+                                  email: email,
+                                  password: password,
+                                ),
+                              );
                         },
-                        buttonText: "GET OTP",
+                        buttonText: "LOGIN",
                       );
                     },
                   ),

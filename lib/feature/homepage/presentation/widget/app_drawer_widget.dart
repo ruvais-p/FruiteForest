@@ -5,6 +5,7 @@ import 'package:fruiteforest/common/theme/colors/colors.dart';
 import 'package:fruiteforest/feature/analysis_page/presentation/analysis_page.dart';
 import 'package:fruiteforest/feature/history_page/presentation/history_page.dart';
 import 'package:fruiteforest/feature/homepage/bloc/home_bloc.dart';
+import 'package:fruiteforest/feature/homepage/bloc/state_bloc.dart';
 import 'package:fruiteforest/feature/homepage/presentation/widget/drawer_tile_widget.dart';
 import 'package:fruiteforest/feature/settings/presentation/settings_page.dart';
 import 'package:fruiteforest/feature/store/presentation/store_page.dart';
@@ -45,19 +46,36 @@ class AppDrawer extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SizedBox(height: MediaQuery.of(context).padding.top + 24),
-          SizedBox(
-            height: 125,
-            width: 125,
-            child: Image.asset('assets/images/profile_image.png'),
+
+          // 🔹 Dynamic State Image instead of static profile image
+          BlocBuilder<StateBloc, UserStateState>(
+            builder: (context, stateState) {
+              String imagePath = 'assets/state_images/state_1.svg';
+              int level = 1;
+              if (stateState is StateLoaded) {
+                imagePath = stateState.stateImagePath;
+                level = stateState.stateLevel;
+              }
+              return Column(
+                children: [
+                  SizedBox(
+                    height: 125,
+                    width: 125,
+                    child: SvgPicture.asset(imagePath),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "State $level",
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelLarge!
+                        .copyWith(color: AppColors.black),
+                  ),
+                ],
+              );
+            },
           ),
 
-          const SizedBox(height: 8),
-          Text(
-            "Ruvais P",
-            style: Theme.of(
-              context,
-            ).textTheme.labelLarge!.copyWith(color: AppColors.black),
-          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [

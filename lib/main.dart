@@ -4,19 +4,16 @@ import 'package:fruiteforest/common/theme/app_theme/app_theme.dart';
 import 'package:fruiteforest/feature/analysis_page/bloc/analysis_bloc.dart';
 import 'package:fruiteforest/feature/auth/presentation/splashscreen/splash_screen.dart';
 import 'package:fruiteforest/feature/auth/bloc/auth_bloc.dart';
-import 'package:fruiteforest/feature/auth/presentation/welcome_page/welcome_page.dart';
 import 'package:fruiteforest/feature/auth/repository/auth_repository.dart';
 import 'package:fruiteforest/feature/homepage/bloc/home_bloc.dart';
+import 'package:fruiteforest/feature/homepage/bloc/state_bloc.dart';
 import 'package:fruiteforest/feature/homepage/repository/home_repository.dart';
+import 'package:fruiteforest/feature/homepage/repository/state_repository.dart';
 import 'package:fruiteforest/feature/store/bloc/store_bloc.dart';
-import 'package:fruiteforest/feature/store/presentation/add_shipping_address_page.dart';
 import 'package:fruiteforest/feature/store/repository/store_repository.dart';
-import 'package:fruiteforest/feature/store/presentation/store_page.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:fruiteforest/feature/analysis_page/presentation/analysis_page.dart';
 import 'package:fruiteforest/feature/history_page/bloc/history_bloc.dart';
 import 'package:fruiteforest/feature/history_page/repository/history_repository.dart';
-import 'package:fruiteforest/feature/history_page/presentation/history_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,7 +40,10 @@ class MyApp extends StatelessWidget {
               AuthBloc(AuthRepository(supabase))..add(CheckAuthStatusEvent()),
         ),
         BlocProvider(
-          create: (context) => HomeBloc(HomeRepository())..add(HomeStarted()),
+          create: (context) => HomeBloc(HomeRepository()),
+        ),
+        BlocProvider<StateBloc>(
+          create: (_) => StateBloc(StateRepository()),
         ),
         BlocProvider<AnalysisBloc>(
           create: (context) =>
