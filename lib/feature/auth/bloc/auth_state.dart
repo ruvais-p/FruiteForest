@@ -7,8 +7,6 @@ final class AuthInitial extends AuthState {}
 
 final class AuthLoading extends AuthState {}
 
-final class SignUpSuccess extends AuthState {}
-
 final class AuthSuccess extends AuthState {
   final int flow; // 0 = login, 1 = profile setup, 2 = home
   AuthSuccess(this.flow);

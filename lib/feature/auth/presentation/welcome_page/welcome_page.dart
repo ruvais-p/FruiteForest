@@ -27,32 +27,7 @@ class WelcomePage extends StatelessWidget {
                     context,
                     MaterialPageRoute(builder: (context) => LoginPage()),
                   ),
-                  buttonText: 'LOGIN',
-                ),
-                const SizedBox(height: 12),
-                GestureDetector(
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => SignupPage()),
-                  ),
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 54, right: 54, bottom: 20),
-                    height: 64,
-                    alignment: Alignment.center,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: AppColors.backgroundColor,
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: AppColors.black, width: 2),
-                    ),
-                    child: Text(
-                      'SIGN UP',
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelLarge
-                          ?.copyWith(color: AppColors.black),
-                    ),
-                  ),
+                  buttonText: 'NEXT',
                 ),
               ],
             ),

@@ -19,8 +19,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   Future<void> _signUp(SignUpEvent event, Emitter<AuthState> emit) async {
     emit(AuthLoading());
     try {
-      await repository.signUp(email: event.email, password: event.password);
-      emit(SignUpSuccess());
+      final response = await repository.signUp(
+        email: event.email,
+        password: event.password,
+      );
+
+      if (response.session != null) {
+        final flow = await repository.resolveUserFlow();
+        emit(AuthSuccess(flow));
+      } else {
+        emit(AuthError("Please check your email to confirm your account."));
+      }
     } catch (e) {
       emit(AuthError(e.toString()));
     }

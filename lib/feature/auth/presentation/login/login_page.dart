@@ -71,6 +71,7 @@ class _LoginPageState extends State<LoginPage> {
                     hintText: "Enter your password",
                     controller: passwordController,
                     keyboardType: TextInputType.visiblePassword,
+                    isPassword: true,
                   ),
                 ],
               ),
@@ -80,9 +81,7 @@ class _LoginPageState extends State<LoginPage> {
                     onTap: () {
                       Navigator.push(
                         context,
-                        MaterialPageRoute(
-                          builder: (_) => const SignupPage(),
-                        ),
+                        MaterialPageRoute(builder: (_) => const SignupPage()),
                       );
                     },
                     child: RichText(
@@ -92,9 +91,7 @@ class _LoginPageState extends State<LoginPage> {
                         children: [
                           TextSpan(
                             text: "Sign Up",
-                            style: Theme.of(context)
-                                .textTheme
-                                .labelMedium
+                            style: Theme.of(context).textTheme.labelMedium
                                 ?.copyWith(
                                   fontWeight: FontWeight.bold,
                                   decoration: TextDecoration.underline,
@@ -146,11 +143,8 @@ class _LoginPageState extends State<LoginPage> {
                           }
 
                           context.read<AuthBloc>().add(
-                                SignInEvent(
-                                  email: email,
-                                  password: password,
-                                ),
-                              );
+                            SignInEvent(email: email, password: password),
+                          );
                         },
                         buttonText: "LOGIN",
                       );

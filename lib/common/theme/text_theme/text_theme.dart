@@ -29,12 +29,18 @@ class AppTextTheme {
       fontWeight: FontWeight.w500,
       color: AppColors.black,
     ),
-    displayMedium:TextStyle(
+    displayMedium: TextStyle(
       fontFamily: _fontFamily,
       fontSize: 24,
       fontWeight: FontWeight.w500,
       color: AppColors.black,
-    ), 
+    ),
+    titleMedium: TextStyle(
+      fontFamily: _fontFamily,
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      color: AppColors.black,
+    ),
   );
 
   static TextTheme darkTextTheme = TextTheme(

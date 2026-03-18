@@ -75,26 +75,6 @@ class SettingsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildLogoutButton(BuildContext context) {
-    return GestureDetector(
-      onTap: () => _showLogoutConfirmation(context),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-        decoration: BoxDecoration(
-          color: AppColors.yellow,
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Text(
-          'Logout',
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-            color: AppColors.black,
-          ),
-        ),
-      ),
-    );
-  }
-
   void _showLogoutConfirmation(BuildContext context) {
     showDialog(
       context: context,

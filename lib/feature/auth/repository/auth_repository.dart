@@ -5,18 +5,15 @@ class AuthRepository {
   AuthRepository(this._client);
 
   /// Sign up with email + password
-  Future<void> signUp({
+  Future<AuthResponse> signUp({
     required String email,
     required String password,
   }) async {
-    await _client.auth.signUp(email: email, password: password);
+    return await _client.auth.signUp(email: email, password: password);
   }
 
   /// Sign in with email + password
-  Future<void> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> signIn({required String email, required String password}) async {
     await _client.auth.signInWithPassword(email: email, password: password);
   }
 
@@ -63,9 +60,7 @@ class AuthRepository {
       'gender': gender,
       'profession': profession,
       'purpose': purpose,
-      'state_level': 1,
-      'last_login_at': now,
-      'last_state_update_at': now,
+      'last_active_at': now,
     });
   }
 

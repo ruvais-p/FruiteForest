@@ -10,6 +10,7 @@ import 'package:fruiteforest/feature/homepage/presentation/widget/drawer_button.
 import 'package:fruiteforest/feature/homepage/presentation/widget/point_widget.dart';
 import 'package:fruiteforest/feature/homepage/presentation/widget/start_button_widget.dart';
 import 'package:fruiteforest/feature/homepage/presentation/widget/timer_widget.dart';
+import 'package:fruiteforest/common/widget/congratulations_dialog.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -49,21 +50,22 @@ class _HomePageState extends State<HomePage> {
       child: BlocListener<HomeBloc, HomeState>(
         listenWhen: (p, c) => c.showCompletionDialog && !p.showCompletionDialog,
         listener: (context, state) {
-          showDialog(
+          showCongratulationsDialog(
             context: context,
-            barrierDismissible: false,
-            builder: (_) => AlertDialog(
-              title: const Text('🎉 Congratulations'),
-              content: const Text('You have successfully completed a session.'),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('OK'),
-                ),
-              ],
-            ),
+            title: 'Congratulations!',
+            message:
+                'You have successfully completed a session. Keep up the great work!',
+            stats: const [
+              StatItem(
+                icon: Icons.star_rounded,
+                label: 'Level Up',
+                color: Color(0xFFB14EFF),
+              ),
+            ],
+            buttonLabel: "Awesome, Let's Go!",
           );
         },
+
         child: Scaffold(
           key: _scaffoldKey,
           drawer: AppDrawer(),

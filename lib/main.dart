@@ -19,8 +19,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await Supabase.initialize(
-    url: 'https://fruiteforest.jiobase.com',
-    anonKey: 'sb_publishable_Kkn7vGRUEYWDNLtTSbx8aw_JvAk_MHy',
+    url: 'https://iatrojsqevuyuuvaeacm.supabase.co',
+    anonKey: 'SUPABASE_SECRET_REMOVED',
   );
 
   runApp(const MyApp());
@@ -39,12 +39,8 @@ class MyApp extends StatelessWidget {
           create: (_) =>
               AuthBloc(AuthRepository(supabase))..add(CheckAuthStatusEvent()),
         ),
-        BlocProvider(
-          create: (context) => HomeBloc(HomeRepository()),
-        ),
-        BlocProvider<StateBloc>(
-          create: (_) => StateBloc(StateRepository()),
-        ),
+        BlocProvider(create: (context) => HomeBloc(HomeRepository())),
+        BlocProvider<StateBloc>(create: (_) => StateBloc(StateRepository())),
         BlocProvider<AnalysisBloc>(
           create: (context) =>
               AnalysisBloc(Supabase.instance.client)..add(LoadAnalysis()),
