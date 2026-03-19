@@ -46,3 +46,6 @@ app.*.map.json
 
 # Developer debug documentation
 /developers_debug/
+
+# Environment secrets - never commit
+.env

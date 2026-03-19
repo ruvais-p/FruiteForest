@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:fruiteforest/common/theme/app_theme/app_theme.dart';
 import 'package:fruiteforest/feature/analysis_page/bloc/analysis_bloc.dart';
 import 'package:fruiteforest/feature/auth/presentation/splashscreen/splash_screen.dart';
@@ -18,9 +19,11 @@ import 'package:fruiteforest/feature/history_page/repository/history_repository.
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await dotenv.load(fileName: '.env');
+
   await Supabase.initialize(
-    url: 'https://iatrojsqevuyuuvaeacm.supabase.co',
-    anonKey: 'SUPABASE_SECRET_REMOVED',
+    url: dotenv.env['SUPABASE_URL']!,
+    anonKey: dotenv.env['SUPABASE_ANON_KEY']!,
   );
 
   runApp(const MyApp());
